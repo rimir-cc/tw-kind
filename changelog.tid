@@ -4,6 +4,7 @@ type: text/vnd.tiddlywiki
 ! Changelog
 
 |!Version |!Date |!Changes |
+|v0.1.106 |2026-12-22 |Fix: a date field's calendar (kixam/datepicker) opened greyed out behind the create/edit modal and took no clicks; it now lies above the modal. |
 |v0.1.105 |2026-12-22 |Ref pills open their tiddler: clicking a pill's label (not the ×) navigates to the referenced tiddler and closes the field-bar popup. Works in every editor surface (popup, inline, editor, graph-modal) via the shared `kind-ref-pill-open` procedure in `field-input.tid`. |
 |v0.1.104 |2026-12-22 |Fix: `kind.focus-children` returned an extra empty title when a focus rule found nothing (`:map:flat` emits `""` for an empty rule); it now ends with `+[unique[]!is[blank]]`. The story was not affected. |
 |v0.1.103 |2026-11-11 |Fix: picking a day for a `date` field (editor, field bar inline or popup) saved the 17-char timestamp (`20261111` became `20261111000000000`); the date input now passes `fieldFormat="YYYYMMDD"` to the datepicker, like the cascade palette stores dates. `datetime` is unchanged. |

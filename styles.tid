@@ -859,6 +859,11 @@ input.kind-text-arg {
 	align-items: center;
 	justify-content: center;
 }
+/* A date field's calendar (kixam/datepicker = Pikaday) is appended to <body> as .pika-single.is-bound with its own
+   z-index 9999: lift it above the modal backdrop, or it opens greyed out behind the create/edit form */
+.pika-single.is-bound {
+	z-index: 100001;
+}
 .kind-graph-modal-panel {
 	background: <<colour background>>;
 	border: 1px solid <<colour tiddler-border>>;
