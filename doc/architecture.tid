@@ -36,7 +36,7 @@ There are no separate per-field tiddlers, no inheritance slots, no enum tiddlers
 |`email` |single-line `<$edit-text type="email">` |plain string; live format check `local@domain.tld` |
 |`phone` |single-line `<$edit-text type="tel">` |plain string; live format check for German numbers (`+49` or `0` prefix) |
 |`enum` |single: `<$select>`; multi: pill toggle row |single string or list-field |
-|`ref` |typeahead (filter input + dropdown + selected pills with ×) |single tiddler title or list-field |
+|`ref` |typeahead (filter input + dropdown + selected pills with ×; clicking a pill's label opens the referenced tiddler and closes the field bar popup) |single tiddler title or list-field |
 |`$title` |read-only |computed from `kind.title-formula` |
 |`$calculated` |read-only |computed from the field's `formula` |
 

@@ -84,6 +84,13 @@ textarea.kind-input,
 	cursor: pointer;
 }
 .kind-pill-x:hover { opacity: 1; }
+.kind-pill .kind-pill-open {
+	color: inherit;
+	font: inherit;
+	padding: 0;
+	cursor: pointer;
+}
+.kind-pill .kind-pill-open:hover { text-decoration: underline; }
 
 /* === typeahead dropdown === */
 .kind-dropdown {

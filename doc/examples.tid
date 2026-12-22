@@ -69,7 +69,7 @@ You can also grab these as ready-made library entries via type-builder's ''Add f
 
 !! Multi-ref typeahead (large option sets)
 
-For ref fields with many possible targets, the typeahead UI shows a filterable search input. Selected values render as pills with × removal. Example field def:
+For ref fields with many possible targets, the typeahead UI shows a filterable search input. Selected values render as pills: click the label to open the referenced tiddler, × to remove it. Example field def:
 
 ```json
 {"key":"stakeholders","caption":"Stakeholders","icon":"👥","typed":"ref","ref-types":["person","team"],"cardinality":"multi"}
