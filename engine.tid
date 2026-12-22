@@ -598,7 +598,7 @@ type: text/vnd.tiddlywiki
 \function kind.focus-parent(host) [all[tiddlers]field:parent<host>]
 \function kind.focus-rules-tid(host) [<host>get[kind.type]addprefix[$:/config/rimir/kind/focus/]!is[missing]] ~[[$:/plugins/rimir/kind/focus/default-rules]]
 \function kind.focus-rules(host) [function[kind.focus-rules-tid],<host>get[text]splitregexp[\n]trim[]!is[blank]!prefix[#]]
-\function kind.focus-children(host) [function[kind.focus-rules],<host>] :map:flat[all[tiddlers]subfilter<currentTiddler>!is[draft]!sort[modified]] -[<host>] -[<host>get[stream-list]enlist-input[]] +[unique[]]
+\function kind.focus-children(host) [function[kind.focus-rules],<host>] :map:flat[all[tiddlers]subfilter<currentTiddler>!is[draft]!sort[modified]] -[<host>] -[<host>get[stream-list]enlist-input[]] +[unique[]!is[blank]]
 
 \procedure kind.focus-actions(host, add)
 <%if [<add>!match[yes]] %>

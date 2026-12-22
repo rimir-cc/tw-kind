@@ -104,6 +104,15 @@ describe("kind focus", function() {
 			expect(list("[function[kind.focus-children],[" + HOST + "]]")).toContain("old task");
 		});
 
+		it("adds no empty title when a rule finds nothing", function() {
+			$tw.wiki.addTiddler({title: RULES, text: "[kind.type[kf-none-such]]\n[function[kind.focus-parent],<host>]"});
+			expect(render("<$text text={{{ [function[kind.focus-children],[" + HOST + "]] +[is[blank]count[]] }}}/>")).toBe("0");
+			expect(list("[function[kind.focus-children],[" + HOST + "]]")).toBe("[[" + PREFIX + "new note]] [[" + PREFIX + "old task]]");
+			$tw.wiki.addTiddler({title: "$:/StoryList", list: "Unrelated"});
+			invoke("<$transclude $variable=\"kind.focus-actions\" host=\"" + HOST + "\"/>");
+			expect($tw.wiki.getTiddlerList("$:/StoryList")).toEqual([HOST, PREFIX + "new note", PREFIX + "old task"]);
+		});
+
 		it("skips comment and blank lines", function() {
 			expect(render("<$text text={{{ [function[kind.focus-rules],[" + HOST + "]count[]] }}}/>")).toBe("3");
 		});
